@@ -1,0 +1,151 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Nidhi, Will You Be My Valentine? ❤️</title>
+
+  <style>
+    body {
+      font-family: 'Georgia', serif;
+      background: radial-gradient(circle, #ffdde1, #ee9ca7);
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0;
+      overflow: hidden;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.95);
+      padding: 35px;
+      border-radius: 18px;
+      text-align: center;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+      width: 340px;
+    }
+
+    h1 {
+      color: #b11226;
+      margin-bottom: 10px;
+    }
+
+    p {
+      font-size: 18px;
+      color: #333;
+    }
+
+    button {
+      padding: 10px 24px;
+      margin: 12px;
+      border: none;
+      border-radius: 30px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    #yes {
+      background: linear-gradient(to right, #b11226, #ff4d6d);
+      color: white;
+    }
+
+    #no {
+      background-color: #ddd;
+      position: absolute;
+    }
+
+    .heart {
+      position: fixed;
+      bottom: -10px;
+      font-size: 24px;
+      animation: floatUp 4s linear forwards;
+    }
+
+    @keyframes floatUp {
+      to {
+        transform: translateY(-110vh);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card">
+    <h1>Nidhi ❤️</h1>
+    <p>
+      Kuch kahaniyaan lafzon se nahi,  
+      ehsaason se likhi jaati hain…
+    </p>
+    <p><strong>Will you be my Valentine?</strong></p>
+
+    <button id="yes" onclick="yesClicked()">Yes 💞</button>
+    <button id="no" onmouseover="moveNo()">No 🙂</button>
+  </div>
+
+  <!-- Sounds -->
+  <audio id="popSound" src="https://assets.mixkit.co/sfx/preview/mixkit-soft-pop-2354.mp3"></audio>
+  <audio id="bgMusic" src="https://assets.mixkit.co/music/preview/mixkit-romantic-piano-458.mp3" loop></audio>
+
+  <script>
+    const popSound = document.getElementById("popSound");
+    const bgMusic = document.getElementById("bgMusic");
+
+    function moveNo() {
+      popSound.currentTime = 0;
+      popSound.play();
+
+      const noBtn = document.getElementById("no");
+      const x = Math.random() * (window.innerWidth - 100);
+      const y = Math.random() * (window.innerHeight - 50);
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+    }
+
+    function yesClicked() {
+      bgMusic.play();
+
+      document.body.innerHTML = `
+        <div style="
+          height:100vh;
+          display:flex;
+          align-items:center;
+          justify-content:center;
+          flex-direction:column;
+          background:radial-gradient(circle, #ffdde1, #ee9ca7);
+          font-family:Georgia;
+          text-align:center;
+          padding:30px;">
+          
+          <h1 style="color:#b11226;">Nidhi… 🌹</h1>
+          <p style="font-size:20px; max-width:420px;">
+            Agar yeh film hoti,  
+            toh iss scene ke baad sirf ek hi dialogue hota —
+          </p>
+          <p style="font-size:22px; font-weight:bold;">
+            “Aur phir dono saath chal pade.” ❤️
+          </p>
+          <p style="font-size:18px;">Happy Valentine’s Day 💌</p>
+        </div>
+      `;
+
+      setInterval(createHeart, 300);
+    }
+
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerHTML = "❤️";
+      heart.style.left = Math.random() * 100 + "vw";
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 4000);
+    }
+  </script>
+
+</body>
+</html>
